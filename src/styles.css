@@ -1,0 +1,202 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
+  --color-ink: var(--ink);
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-devanagari: "Tiro Devanagari Marathi", "Noto Serif Devanagari", serif;
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Cyan dominant palette */
+  --background: oklch(0.99 0.005 220);
+  --foreground: oklch(0.18 0.03 230);
+  --ink: oklch(0.14 0.025 230);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.03 230);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.03 230);
+
+  /* Deep teal-cyan primary — premium, editorial */
+  --primary: oklch(0.38 0.09 215);
+  --primary-foreground: oklch(0.99 0.005 220);
+  --primary-deep: oklch(0.28 0.07 220);
+  --primary-glow: oklch(0.55 0.12 200);
+
+  --secondary: oklch(0.95 0.018 210);
+  --secondary-foreground: oklch(0.22 0.06 220);
+
+  --muted: oklch(0.96 0.01 220);
+  --muted-foreground: oklch(0.42 0.025 230);
+
+  /* Refined emerald accent (less candy, more brand) */
+  --accent: oklch(0.62 0.13 165);
+  --accent-foreground: oklch(0.99 0.005 220);
+
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(0.99 0.005 220);
+
+  --success: oklch(0.6 0.15 155);
+  --success-foreground: oklch(0.99 0.005 220);
+
+  --whatsapp: oklch(0.6 0.16 150);
+  --whatsapp-foreground: oklch(1 0 0);
+
+  --border: oklch(0.91 0.015 220);
+  --input: oklch(0.97 0.008 220);
+  --ring: oklch(0.38 0.09 215);
+
+  /* Effects — deeper, richer */
+  --gradient-hero: linear-gradient(135deg, oklch(0.22 0.06 220 / 0.92) 0%, oklch(0.32 0.09 210 / 0.78) 50%, oklch(0.18 0.05 230 / 0.92) 100%);
+  --gradient-cyan: linear-gradient(135deg, oklch(0.42 0.1 215) 0%, oklch(0.3 0.08 220) 100%);
+  --gradient-cyan-vibrant: linear-gradient(135deg, oklch(0.5 0.12 205) 0%, oklch(0.32 0.09 220) 100%);
+  --gradient-soft: linear-gradient(180deg, oklch(0.985 0.008 210) 0%, oklch(0.95 0.02 200) 100%);
+  --gradient-dark: linear-gradient(135deg, oklch(0.22 0.06 220), oklch(0.14 0.04 230));
+  --shadow-elegant: 0 25px 60px -25px oklch(0.28 0.07 220 / 0.45);
+  --shadow-soft: 0 10px 30px -10px oklch(0.28 0.07 220 / 0.22);
+  --shadow-glow: 0 0 50px oklch(0.45 0.12 210 / 0.45);
+}
+
+.dark {
+  --background: oklch(0.16 0.025 230);
+  --foreground: oklch(0.97 0.005 220);
+  --card: oklch(0.2 0.03 230);
+  --card-foreground: oklch(0.97 0.005 220);
+  --popover: oklch(0.2 0.03 230);
+  --popover-foreground: oklch(0.97 0.005 220);
+  --primary: oklch(0.7 0.14 200);
+  --primary-foreground: oklch(0.15 0.04 230);
+  --secondary: oklch(0.28 0.04 225);
+  --secondary-foreground: oklch(0.97 0.005 220);
+  --muted: oklch(0.25 0.03 225);
+  --muted-foreground: oklch(0.7 0.02 220);
+  --accent: oklch(0.6 0.14 150);
+  --accent-foreground: oklch(0.15 0.04 160);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.7 0.14 200);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  .font-devanagari {
+    font-family: var(--font-devanagari);
+  }
+}
+
+@layer utilities {
+  .bg-gradient-cyan {
+    background-image: var(--gradient-cyan);
+  }
+  .bg-gradient-cyan-vibrant {
+    background-image: var(--gradient-cyan-vibrant);
+  }
+  .bg-gradient-dark {
+    background-image: var(--gradient-dark);
+  }
+  .text-primary-glow {
+    color: var(--primary-glow);
+  }
+  .bg-gradient-hero {
+    background-image: var(--gradient-hero);
+  }
+  .bg-gradient-soft {
+    background-image: var(--gradient-soft);
+  }
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Animations */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 oklch(0.68 0.17 145 / 0.6); }
+  70% { box-shadow: 0 0 0 18px oklch(0.68 0.17 145 / 0); }
+  100% { box-shadow: 0 0 0 0 oklch(0.68 0.17 145 / 0); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-fade-up { animation: fade-up 0.7s ease-out both; }
+.animate-fade-in { animation: fade-in 0.6s ease-out both; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-pulse-ring { animation: pulse-ring 2s infinite; }
+.animate-marquee { animation: marquee 30s linear infinite; }
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
